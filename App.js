@@ -792,7 +792,7 @@ app.use((err, req, res, next) => {
 });
 
 // ========== START SERVER ==========
-app.listen(PORT, () => {
+if (require.main === module) { app.listen(PORT, () => {
     console.log(`🚀 Server is running on port ${PORT}`);
     console.log(`🔗 Base URL: http://localhost:${PORT}`);
     console.log('\n📚 Available Endpoints:');
@@ -819,4 +819,4 @@ app.listen(PORT, () => {
     console.log('      POST http://localhost:' + PORT + '/api/mouses');
     console.log('      PUT  http://localhost:' + PORT + '/api/mouses/:id');
     console.log('      DELETE http://localhost:' + PORT + '/api/mouses/:id');
-})
+}); } module.exports = app;
