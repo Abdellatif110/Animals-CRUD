@@ -50,7 +50,7 @@ class SQLitePool {
       connection.query(sql, params, callback);
     });
   }
-  end(callback) { if (callback) callback(); }
+  promise() { return { query: (sql, params) => new Promise((resolve, reject) => this.query(sql, params, (err, rows) => err ? reject(err) : resolve([rows]))), execute: (sql, params) => new Promise((resolve, reject) => this.query(sql, params, (err, rows) => err ? reject(err) : resolve([rows]))) }; }   end(callback) { if (callback) callback(); }
 }
 
 module.exports = new SQLitePool();
