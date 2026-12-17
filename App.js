@@ -1,12 +1,12 @@
 const express = require('express');
-const mysql = require('mysql2');
+// mysql2 removed: SQLite adapter is used
 const cors = require('cors');
 const bodyParser = require('body-parser');
 const path = require('path');
 const session = require('express-session');
-const MySQLStore = require('express-mysql-session')(session);
+// express-mysql-session removed: memory session store is used
 const validator = require('validator');
-const bcrypt = require('bcrypt'); // Added bcrypt for password hashing
+const bcrypt = require('bcryptjs'); // Added bcrypt for password hashing
 const fs = require('fs');
 
 const app = express();
